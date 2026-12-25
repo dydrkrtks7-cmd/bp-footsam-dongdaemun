@@ -994,3 +994,34 @@ footer {
 .visit-question summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .visit-question p { margin-top: 0.8rem; max-width: 72ch; color: var(--text-secondary); }
 @media (max-width: 768px) { #visit-info .contact-info-panel { padding: 1.5rem; } }
+
+/* Key facts under the hero text */
+.hero-facts {
+  max-width: 640px;
+  margin: -2rem 0 2.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.7;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+}
+.contact-actions { flex-wrap: wrap; }
+.contact-actions .btn-secondary { color: var(--text-primary); border-color: rgba(62, 47, 34, 0.35); }
+.contact-actions .btn-secondary:hover { background-color: var(--text-primary); color: var(--white); }
+/* The photos are landscape, and the menu sits on a dark photo until the page scrolls */
+.space-img-container, .space-img-container.span-2 { aspect-ratio: 4/3; }
+.space-img-container.span-2 { width: 100%; }
+/* Keep the shop sign visible above the map button */
+.map-overlay-btn { top: auto; bottom: 1.5rem; transform: translateX(-50%); white-space: nowrap; }
+header:not(.scrolled) .logo-text { color: var(--white); }
+header:not(.scrolled) .mobile-nav-toggle:not(.active) span { background-color: var(--white); }
+@media (min-width: 993px) {
+  header:not(.scrolled) .nav-links a { color: rgba(255, 255, 255, 0.9); }
+  header:not(.scrolled) .lang-btn { color: rgba(255, 255, 255, 0.85); }
+  header:not(.scrolled) .lang-switcher { border-color: rgba(255, 255, 255, 0.35); }
+}
+.contact-text-box a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

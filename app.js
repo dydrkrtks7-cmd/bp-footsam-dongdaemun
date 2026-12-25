@@ -1,5 +1,6 @@
 // Multi-language translation dataset
-const localizedCatalog = JSON.parse(document.getElementById('site-translations').textContent);
+const fixedLang = document.documentElement.dataset.fixedLang;
+const localizedCatalog = fixedLang ? { tokens: {}, messages: {} } : JSON.parse(document.getElementById('site-translations').textContent);
 function messageValue(value) { return value.replace(/\{([A-Za-z][\w.-]{0,127})(?::(group))?\}/g, (_, key, format) => { const token = localizedCatalog.tokens[key]; return format ? Number(token).toLocaleString('en-US') : token; }); }
 const translations = Object.fromEntries(Object.entries(localizedCatalog.messages).map(([language, values]) => [language, Object.fromEntries(Object.entries(values).map(([key, value]) => [key, messageValue(value)]))]));
 function translatedSchema(value, language) { if (typeof value === 'string') return value.startsWith('@message:') ? translations[language][value.slice(9)].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : messageValue(value); if (Array.isArray(value)) return value.map(item => translatedSchema(item, language)); if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, translatedSchema(item, language)])); return value; }
@@ -17,6 +18,15 @@ const langButtons = document.querySelectorAll('.lang-btn');
 
 // Initialize App
 document.addEventListener('DOMContentLoaded', () => {
+  // Language pages (/en/, /ja/, /zh/) are already written in their own language
+  if (fixedLang) {
+    localStorage.setItem('footsam_lang', fixedLang);
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    initScrollReveal();
+    return;
+  }
+
   // Check for saved language, default to 'ko'
   const savedLang = localStorage.getItem('footsam_lang');
   if (savedLang && translations[savedLang]) {
@@ -92,8 +102,9 @@ function applyLanguage(lang) {
 
 // Lang button listeners
 langButtons.forEach(btn => {
+  // The link opens that language's own page; remember the choice so the Korean page stays Korean
   btn.addEventListener('click', () => {
-    applyLanguage(btn.dataset.lang);
+    localStorage.setItem('footsam_lang', btn.dataset.lang);
   });
 });
 
